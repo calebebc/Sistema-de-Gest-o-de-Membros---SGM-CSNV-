@@ -1,0 +1,89 @@
+Sub SalvarCadastroCompleto()
+    Dim wsFicha As Worksheet
+    Dim wsBanco As Worksheet
+    Dim proximaLinha As Long
+    
+    'Definindo as abas
+    Set wsFicha = ThisWorkbook.Sheets("Cadastro")
+    Set wsBanco = ThisWorkbook.Sheets("Alunos_DB")
+    
+    'Encontra a próxima linha vazia no banco de dados
+    proximaLinha = wsBanco.Cells(wsBanco.Rows.Count, "B").End(xlUp).Row + 1
+    
+    '--- SALVANDO OS DADOS ---
+    'Coluna A: ID Automático (Data e Hora)
+    wsBanco.Cells(proximaLinha, 1).Value = Format(Now, "yyyymmddhhmmss")
+    
+    'Coluna B: Nome do Aluno
+    wsBanco.Cells(proximaLinha, 2).Value = wsFicha.Range("G21").Value '
+    
+    'Coluna C: RG
+    wsBanco.Cells(proximaLinha, 3).Value = wsFicha.Range("G23").Value
+    
+    'Coluna D: CPF
+    wsBanco.Cells(proximaLinha, 4).Value = wsFicha.Range("K23").Value
+    
+    'Coluna E: Data Nascimento
+    If IsDate(wsFicha.Range("C12").Value) Then
+        wsBanco.Cells(proximaLinha, 5).Value = CDate(wsFicha.Range("C12").Value)
+        wsBanco.Cells(proximaLinha, 5).NumberFormat = "dd/mm/yyyy"
+    Else
+        wsBanco.Cells(proximaLinha, 5).Value = ""
+    End If
+    
+    'Coluna F: Mãe
+    wsBanco.Cells(proximaLinha, 6).Value = wsFicha.Range("G27").Value
+    
+    'Coluna G: Pai
+    wsBanco.Cells(proximaLinha, 7).Value = wsFicha.Range("G29").Value
+    
+    'Coluna H: Deficiência
+    wsBanco.Cells(proximaLinha, 8).Value = wsFicha.Range("G31").Value
+    
+    '--- ENDEREÇO ---
+    wsBanco.Cells(proximaLinha, 9).Value = wsFicha.Range("G37").Value 'Endereço
+    wsBanco.Cells(proximaLinha, 10).Value = wsFicha.Range("G39").Value 'Bairro
+    wsBanco.Cells(proximaLinha, 11).Value = wsFicha.Range("G41").Value 'CEP
+    wsBanco.Cells(proximaLinha, 12).Value = wsFicha.Range("K41").Value 'Município/UF
+    wsBanco.Cells(proximaLinha, 13).Value = wsFicha.Range("G43").Value 'Email
+    wsBanco.Cells(proximaLinha, 14).Value = wsFicha.Range("K43").Value 'Telefone
+    
+    '--- ESCOLA  ---
+    
+    'Curso
+    wsBanco.Cells(proximaLinha, 15).Value = wsFicha.Range("M51").Value
+    
+    'Turno
+    wsBanco.Cells(proximaLinha, 16).Value = wsFicha.Range("H49").Value
+    
+    'Série/Ano
+    wsBanco.Cells(proximaLinha, 17).Value = wsFicha.Range("H51").Value
+    
+
+    '--- CLS NA FICHA APÓS SALVAR  ---
+    
+    'Limpa Dados Pessoais
+    wsFicha.Range("G21").Value = ""  'Nome
+    wsFicha.Range("G23").Value = "" 'RG
+    wsFicha.Range("K23").Value = "" 'CPF
+    wsFicha.Range("G25").Value = "" 'Nascimento
+    wsFicha.Range("G27").Value = "" 'Mãe
+    wsFicha.Range("G29").Value = "" 'Pai
+    wsFicha.Range("G31").Value = "" 'Deficiência
+    
+    'Limpa Endereço
+    wsFicha.Range("G37").Value = "" 'Endereço
+    wsFicha.Range("G39").Value = "" 'Bairro
+    wsFicha.Range("G41").Value = "" 'CEP
+    wsFicha.Range("K41").Value = "" 'Município
+    wsFicha.Range("G43").Value = "" 'Email
+    wsFicha.Range("K43").Value = "" 'Telefone
+    
+    'Limpa Escola
+    wsFicha.Range("H49").Value = "" 'Turno
+    wsFicha.Range("H51").Value = "" 'Série
+    wsFicha.Range("M51").Value = "" 'Curso
+    
+    MsgBox "Aluno cadastrado com sucesso!", vbInformation
+    
+End Sub
